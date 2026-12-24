@@ -484,10 +484,13 @@ $("live").addEventListener("click", async () => {
   $("live").textContent = live ? "■ Stop" : "🔊 Listen";
 });
 
+/** What `listen` names a system by: its id from Trunk Recorder Pro 0.8.3, whose client.js has `systemId`; its short name before. (0: no system's id.) */
+const listenSystem = (short) => (api?.systemId ? ([...(rec.config?.systems ?? []), ...(rec.config?.conventional ?? [])].find((s) => s.shortName === short)?.id ?? 0) : short);
+
 function relisten() {
   if (!player) return;
   if (!live) return rec.listen(false);
-  if (settings.view === "single" && current()) rec.listen({ system: current() });
+  if (settings.view === "single" && current()) rec.listen({ system: listenSystem(current()) });
   else rec.listen();
 }
 

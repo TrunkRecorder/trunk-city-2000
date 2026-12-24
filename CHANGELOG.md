@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.5.2]
+
+- Listen works with one city shown on Trunk Recorder Pro 0.8.3, which is asked for a system's live
+  audio by its id instead of its short name. Older recorders are still asked by the short name.
+
 ## [0.5.1]
 
 - Follow stays with the radio it's on until its transmission is over, whoever else keys up
